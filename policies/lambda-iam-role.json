@@ -1,0 +1,23 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowVPCEndpointAndAdminOnly",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::employee-processed-image-bucket name",
+                "arn:aws:s3:::employee-processed-image-bucket name/*"
+            ],
+            "Condition": {
+                "StringNotEquals": {
+                    "aws:sourceVpce": "vpc id"
+                },
+                "ArnNotLike": {
+                    "aws:PrincipalArn": "arn:aws:iam::my arn:root"
+                }
+            }
+        }
+    ]
+}
